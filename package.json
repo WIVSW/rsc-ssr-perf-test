@@ -1,0 +1,58 @@
+{
+  "name": "rsc-ssr-perf-test",
+  "version": "1.0.0",
+  "server": "dist/server.js",
+  "source": "src/server.tsx",
+  "targets": {
+    "server": {
+      "distDir": "dist",
+      "context": "react-server",
+      "engines": {
+        "node": ">= 22"
+      },
+      "includeNodeModules": {
+        "express": false
+      }
+    },
+    "react": {
+      "source": "src/lib/react-server-node.ts",
+      "distDir": "dist",
+      "engines": {
+        "node": ">= 22"
+      },
+      "includeNodeModules": {
+        "react": true,
+        "react-dom/server": true
+      }
+    }
+  },
+  "scripts": {
+    "start": "node dist/server.js",
+    "build": "rm -rf dist && parcel build --no-optimize --no-content-hash --no-cache",
+    "test": "npm run benchmark-regular-ssr && npm run benchmark-rsc-ssr && npm run benchmark-only-fizz && npm run benchmark-only-flight",
+    "benchmark": "autocannon -c 50 -d 10 --renderStatusCodes --excludeErrorStats",
+    "benchmark-regular-ssr": "npm run benchmark http://localhost:3000/ssr/regular",
+    "benchmark-rsc-ssr": "npm run benchmark http://localhost:3000/ssr/rsc",
+    "benchmark-only-fizz": "npm run benchmark http://localhost:3000/only/fizz",
+    "benchmark-only-flight": "npm run benchmark http://localhost:3000/only/flight"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@parcel/rsc": "2.15.4",
+    "@types/express": "5.0.3",
+    "@types/node": "24.3.0",
+    "@types/parcel-env": "0.0.9",
+    "@types/react": "19.1.11",
+    "@types/react-dom": "19.1.7",
+    "autocannon": "8.0.0",
+    "express": "5.1.0",
+    "parcel": "2.15.4",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "react-server-dom-parcel": "19.1.1",
+    "rsc-html-stream": "0.0.7"
+  }
+}
